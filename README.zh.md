@@ -62,7 +62,7 @@ dsh plugin --profile web add github:lx00924-lx/lxai-app-bridge
 
 ## 安全提醒
 
-这些路由与宿主官方 `/api` 通道一样位于浏览器信任栅栏之内（Host 必须是回环地址），但**没有额外的鉴权**：任何能访问 3080 的本机进程都能驱动智能体。不要把宿主 web 服务绑定到 `0.0.0.0`，也不要通过 `--trusted-host` 暴露到局域网。
+这些路由注册为宿主 WebServer 的受保护路由（`auth: 'required'`），走宿主自身的会话鉴权（签名 Cookie / API 凭据）与 Host/Origin 信任栅栏，处理器只接受 `owner` Peer；LxAI 桥接使用宿主会话密钥自签 Cookie 访问。不要把宿主 web 服务绑定到 `0.0.0.0`，也不要通过 `--trusted-host` 暴露到局域网。
 
 ## 开源许可
 

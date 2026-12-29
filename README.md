@@ -62,7 +62,7 @@ Ask/approval states are reported as `pending` → `waiting` (still blocked, the 
 
 ## Security
 
-These routes sit behind the host's browser-trust fence (Host must be loopback) but carry **no extra authentication**: any local process that can reach port 3080 can drive the agent. Never bind the host web service to `0.0.0.0` or expose it to a LAN.
+These routes are registered as protected host WebServer routes (`auth: 'required'`): the host applies its own session authentication (signed Cookie / API credentials) and Host/Origin trust fence, and the handler only accepts an `owner` Peer. The LxAI bridge authenticates with a self-signed host session Cookie. Never bind the host web service to `0.0.0.0` or expose it to a LAN with `--trusted-host`.
 
 ## License
 
@@ -75,4 +75,3 @@ There is **no warranty**: the plugin is provided "as is", without any implied wa
 ## Third-party names
 
 This is an **independent third-party plugin**. It contains no code copied from any host project; it only calls the services a host exposes at runtime (`webServer`, sessions, approvals, user questions, plugins). Product names of any host it is used with belong to their respective owners and are used, if at all, only to describe interoperability.
-
